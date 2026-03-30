@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0f1923;
+  --navy2: #1a2535;
+  --navy3: #243047;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --gold3: #f5dfa0;
+  --teal: #2dd4bf;
+  --teal2: #5eead4;
+  --red: #f87171;
+  --green: #4ade80;
+  --text: #e8e4dc;
+  --text2: #a09880;
+  --text3: #6b6355;
+  --border: rgba(201, 168, 76, 0.15);
+  --border2: rgba(201, 168, 76, 0.3);
+  --card: rgba(26, 37, 53, 0.8);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--font-mono), 'DM Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.4); }
+
+/* Inputs */
+input[type=number], input[type=text], select, textarea {
+  background: var(--navy);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+input[type=number] { -moz-appearance: textfield; }
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+select { cursor: pointer; }
+select option { background: var(--navy2); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  text-align: left; padding: 8px 10px;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text3); border-bottom: 1px solid var(--border2); font-weight: 400;
+}
+td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text2); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(201,168,76,0.03); color: var(--text); }
+
+/* Animation */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-4px)} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+.fade-in { animation: fadeIn 0.2s ease-out; }
